@@ -22,7 +22,7 @@ class Message implements Stringable
     /**
      * Message Body.
      */
-    public string $body;
+    public mixed $body;
 
     /**
      * Message Subject.
@@ -60,7 +60,7 @@ class Message implements Stringable
      */
     public function __toString(): string
     {
-        return $this->getBody();
+        return is_string($this->body) ? $this->body : (string) json_encode($this->body);
     }
 
     /**
@@ -92,7 +92,7 @@ class Message implements Stringable
      *
      * @return $this
      */
-    public function setBody(string $body): static
+    public function setBody(mixed $body): static
     {
         $this->body = $body;
         return $this;
@@ -101,7 +101,7 @@ class Message implements Stringable
     /**
      * Get body.
      */
-    public function getBody(): string
+    public function getBody(): mixed
     {
         return $this->body;
     }
